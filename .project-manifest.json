@@ -1,0 +1,435 @@
+{
+  "name": "Volume Draft",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "__init__",
+      "paths": [
+        "volumedraft/__init__.py"
+      ],
+      "responsibility": "向上游模型筛选程序导出批次选择、精确对照及核验接口。"
+    },
+    {
+      "id": "__main__",
+      "paths": [
+        "volumedraft/__main__.py"
+      ],
+      "responsibility": "从命令行执行实际候选池选择场景。"
+    },
+    {
+      "id": "analyze",
+      "paths": [
+        "volumedraft/analyze.py"
+      ],
+      "responsibility": "报告批次组份额与删去指定行后的条件贡献。"
+    },
+    {
+      "id": "candidate",
+      "paths": [
+        "volumedraft/candidate.py"
+      ],
+      "responsibility": "声明带正质量、组别及整数特征的候选项。"
+    },
+    {
+      "id": "certificate",
+      "paths": [
+        "volumedraft/certificate.py"
+      ],
+      "responsibility": "独立重算选中批次的可行性和行列式。"
+    },
+    {
+      "id": "counts",
+      "paths": [
+        "volumedraft/counts.py"
+      ],
+      "responsibility": "统计一组选定位置或可用位置的组容量。"
+    },
+    {
+      "id": "decomposition",
+      "paths": [
+        "volumedraft/decomposition.py"
+      ],
+      "responsibility": "持有一个已选子集的精确 LDL 分解。"
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "volumedraft/demo.py"
+      ],
+      "responsibility": "提供可手算的正交、共线、配额和近似搜索案例。"
+    },
+    {
+      "id": "determinant",
+      "paths": [
+        "volumedraft/determinant.py"
+      ],
+      "responsibility": "用无分数消元计算整数正定矩阵的行列式。"
+    },
+    {
+      "id": "eligible",
+      "paths": [
+        "volumedraft/eligible.py"
+      ],
+      "responsibility": "确定可用候选及必须纳入的稳定内部位置。"
+    },
+    {
+      "id": "exact",
+      "paths": [
+        "volumedraft/exact.py"
+      ],
+      "responsibility": "在明确节点预算内搜索最优并保留可行回退批次。"
+    },
+    {
+      "id": "exchange",
+      "paths": [
+        "volumedraft/exchange.py"
+      ],
+      "responsibility": "在给定换行轮数内反复选择严格上升的邻居。"
+    },
+    {
+      "id": "exchange_options",
+      "paths": [
+        "volumedraft/exchange_options.py"
+      ],
+      "responsibility": "枚举不会丢失强制成员的合法单步换行。"
+    },
+    {
+      "id": "factor",
+      "paths": [
+        "volumedraft/factor.py"
+      ],
+      "responsibility": "从固定坐标序逐行构建 LDL 状态。"
+    },
+    {
+      "id": "feasibility",
+      "paths": [
+        "volumedraft/feasibility.py"
+      ],
+      "responsibility": "预判部分批次在余池中是否还能满足所有配额。"
+    },
+    {
+      "id": "gram",
+      "paths": [
+        "volumedraft/gram.py"
+      ],
+      "responsibility": "建立带正整数对角正则的 Gram 矩阵。"
+    },
+    {
+      "id": "greedy",
+      "paths": [
+        "volumedraft/greedy.py"
+      ],
+      "responsibility": "逐项选取仍有合法完成路径的最高 Schur 增益。"
+    },
+    {
+      "id": "marginal",
+      "paths": [
+        "volumedraft/marginal.py"
+      ],
+      "responsibility": "列出余池每一候选相对基底的精确体积倍数。"
+    },
+    {
+      "id": "objective",
+      "paths": [
+        "volumedraft/objective.py"
+      ],
+      "responsibility": "通过独立整数消元对完整批次计分。"
+    },
+    {
+      "id": "policy",
+      "paths": [
+        "volumedraft/policy.py"
+      ],
+      "responsibility": "声明一批的席位、整数正则量和固定选择集合。"
+    },
+    {
+      "id": "positions",
+      "paths": [
+        "volumedraft/positions.py"
+      ],
+      "responsibility": "将公开选中名字解析成可验证的稳定坐标。"
+    },
+    {
+      "id": "prepare",
+      "paths": [
+        "volumedraft/prepare.py"
+      ],
+      "responsibility": "验证输入并构造可行的选择实例。"
+    },
+    {
+      "id": "prepared",
+      "paths": [
+        "volumedraft/prepared.py"
+      ],
+      "responsibility": "定义一次选择所需的稳定坐标、矩阵及可用池。"
+    },
+    {
+      "id": "quality",
+      "paths": [
+        "volumedraft/quality.py"
+      ],
+      "responsibility": "将行质量乘到表征向量上。"
+    },
+    {
+      "id": "quota",
+      "paths": [
+        "volumedraft/quota.py"
+      ],
+      "responsibility": "约束一个类别的批次最小和最大容量。"
+    },
+    {
+      "id": "quotas",
+      "paths": [
+        "volumedraft/quotas.py"
+      ],
+      "responsibility": "把显式配额与未声明组的默认容量绑定。"
+    },
+    {
+      "id": "ranking",
+      "paths": [
+        "volumedraft/ranking.py"
+      ],
+      "responsibility": "统一最大目标与同分字典序的比较规则。"
+    },
+    {
+      "id": "reference",
+      "paths": [
+        "volumedraft/reference.py"
+      ],
+      "responsibility": "以有界完整组合枚举核对精确搜索。"
+    },
+    {
+      "id": "result",
+      "paths": [
+        "volumedraft/result.py"
+      ],
+      "responsibility": "定义选中名称、行列式、完成状态和访问计数。"
+    },
+    {
+      "id": "schur",
+      "paths": [
+        "volumedraft/schur.py"
+      ],
+      "responsibility": "用 Schur 补求一行的确定性边际增益。"
+    },
+    {
+      "id": "search_node",
+      "paths": [
+        "volumedraft/search_node.py"
+      ],
+      "responsibility": "保存一支有序组合搜索的前缀和后缀。"
+    },
+    {
+      "id": "selection",
+      "paths": [
+        "volumedraft/selection.py"
+      ],
+      "responsibility": "核验完整选择的强制成员、禁选和配额。"
+    },
+    {
+      "id": "upper",
+      "paths": [
+        "volumedraft/upper.py"
+      ],
+      "responsibility": "用当前边际独立上界控制最优树搜索。"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "greedy",
+      "name": "可完成性指导的选批",
+      "module_ids": [
+        "prepare",
+        "feasibility",
+        "greedy",
+        "schur"
+      ],
+      "steps": [
+        "绑定质量与类别",
+        "逐选最高合法边际"
+      ],
+      "success": "选择 a、c，得分 170",
+      "failure": "贪心不能插入让类别下限无解的项",
+      "verification": "对照正交行手算目标",
+      "entry": "python3 -B -m volumedraft greedy"
+    },
+    {
+      "id": "exact",
+      "name": "有界精确搜索",
+      "module_ids": [
+        "exact",
+        "upper",
+        "greedy",
+        "reference"
+      ],
+      "steps": [
+        "以贪心作下界",
+        "搜索并同穷举对照"
+      ],
+      "success": "最优 676",
+      "failure": "零节点预算返回有效近似 458",
+      "verification": "与全组合比较批次和状态",
+      "entry": "python3 -B -m volumedraft exact"
+    },
+    {
+      "id": "quota",
+      "name": "跨选项配额",
+      "module_ids": [
+        "prepare",
+        "quotas",
+        "counts",
+        "feasibility"
+      ],
+      "steps": [
+        "设置仅 x 的双席限制",
+        "检查拟合批"
+      ],
+      "success": "选择 a、b 且共线得分 26",
+      "failure": "单席要求双下限拒绝",
+      "verification": "核对类别容量与行列式",
+      "entry": "python3 -B -m volumedraft quota"
+    },
+    {
+      "id": "locks",
+      "name": "锁定与禁选",
+      "module_ids": [
+        "eligible",
+        "prepare",
+        "greedy",
+        "selection"
+      ],
+      "steps": [
+        "预锁 d 并禁选 a",
+        "填足剩余席位"
+      ],
+      "success": "选择 b、d 得分 50",
+      "failure": "未知被锁候选拒绝",
+      "verification": "检查锁定、排除及目标",
+      "entry": "python3 -B -m volumedraft locks"
+    },
+    {
+      "id": "swap",
+      "name": "单步交换改进",
+      "module_ids": [
+        "exchange",
+        "exchange_options",
+        "objective",
+        "selection"
+      ],
+      "steps": [
+        "从贪心批起步",
+        "检查合法邻接并择优"
+      ],
+      "success": "经一次有效交换从 458 提到 676",
+      "failure": "无严格上升时保留已选批",
+      "verification": "手算三种组合的增益",
+      "entry": "python3 -B -m volumedraft swap"
+    },
+    {
+      "id": "certificate",
+      "name": "重算选择有效性",
+      "module_ids": [
+        "certificate",
+        "selection",
+        "positions",
+        "objective"
+      ],
+      "steps": [
+        "解析名称",
+        "验证配额",
+        "重算行列式"
+      ],
+      "success": "原结果被复核",
+      "failure": "重复坐标和伪造目标都拒绝",
+      "verification": "核验原结果与独立改动结果",
+      "entry": "python3 -B -m volumedraft certificate"
+    },
+    {
+      "id": "profile",
+      "name": "行的条件贡献",
+      "module_ids": [
+        "analyze",
+        "counts",
+        "objective",
+        "positions"
+      ],
+      "steps": [
+        "核对类别配额",
+        "逐删单项再计分"
+      ],
+      "success": "贡献 a=17 且 c=10",
+      "failure": "错误批次拒绝",
+      "verification": "由两个单行矩阵手算比值",
+      "entry": "python3 -B -m volumedraft profile"
+    },
+    {
+      "id": "marginal",
+      "name": "共线边际与正交边际",
+      "module_ids": [
+        "marginal",
+        "factor",
+        "schur",
+        "objective"
+      ],
+      "steps": [
+        "构建单行分解",
+        "比较两个候选"
+      ],
+      "success": "精确得到 26/17 与 10",
+      "failure": "若只用单项质量将高估共线候选",
+      "verification": "与完整子矩阵体积比核对",
+      "entry": "python3 -B -m volumedraft marginal"
+    },
+    {
+      "id": "bound",
+      "name": "组合搜索保守上界",
+      "module_ids": [
+        "upper",
+        "schur",
+        "factor",
+        "reference"
+      ],
+      "steps": [
+        "取独立边际乘积",
+        "用枚举核对包络"
+      ],
+      "success": "858 高于真实最优 676",
+      "failure": "上界低于可达最优会错误剪枝",
+      "verification": "比较计算值和枚举值",
+      "entry": "python3 -B -m volumedraft bound"
+    },
+    {
+      "id": "empty",
+      "name": "空批次有效性",
+      "module_ids": [
+        "prepare",
+        "exact",
+        "certificate",
+        "determinant"
+      ],
+      "steps": [
+        "选择合法空批",
+        "独立重算空行列式"
+      ],
+      "success": "空批次目标为 1",
+      "failure": "无候选要求一席拒绝",
+      "verification": "核对空域合同和容量边界",
+      "entry": "python3 -B -m volumedraft empty"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "gram",
+      "can_complete",
+      "bareiss",
+      "extension",
+      "select_indices",
+      "bound",
+      "solve",
+      "improve",
+      "exhaustive",
+      "verify",
+      "summary"
+    ]
+  }
+}

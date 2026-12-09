@@ -1,0 +1,52 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q volumedraft",
+  "workflow_checks": [
+    {
+      "workflow_id": "greedy",
+      "command": "python3 -B -m volumedraft greedy"
+    },
+    {
+      "workflow_id": "exact",
+      "command": "python3 -B -m volumedraft exact"
+    },
+    {
+      "workflow_id": "quota",
+      "command": "python3 -B -m volumedraft quota"
+    },
+    {
+      "workflow_id": "locks",
+      "command": "python3 -B -m volumedraft locks"
+    },
+    {
+      "workflow_id": "swap",
+      "command": "python3 -B -m volumedraft swap"
+    },
+    {
+      "workflow_id": "certificate",
+      "command": "python3 -B -m volumedraft certificate"
+    },
+    {
+      "workflow_id": "profile",
+      "command": "python3 -B -m volumedraft profile"
+    },
+    {
+      "workflow_id": "marginal",
+      "command": "python3 -B -m volumedraft marginal"
+    },
+    {
+      "workflow_id": "bound",
+      "command": "python3 -B -m volumedraft bound"
+    },
+    {
+      "workflow_id": "empty",
+      "command": "python3 -B -m volumedraft empty"
+    }
+  ]
+}
