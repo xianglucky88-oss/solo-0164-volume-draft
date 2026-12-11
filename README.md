@@ -31,4 +31,17 @@ assert verify(batch, result)
 print(result.names, result.value, result.status)  # ('a', 'c') 170 optimal
 ```
 
+## 送标服务（坐标块分片 + 离线复核）
+
+在旧精确评分之上新增 `volumedraft.delivery`：同版登记 1–4 行冻结参考批、
+行质量、坐标块范围与对角正则；各站只持有互不重叠坐标块并在站内计算块 Gram；
+对每候选给出所选块上参考批原分、加入候选的精确倍率、排除指定参考行后相对
+缩减批的精确倍率；支持缺件/冲突/过期/填充/重送去重的逐查询隔离，以及
+封存归档与复核端逐项离线核验。详见 [DELIVERY.md](DELIVERY.md)。
+
+```sh
+python3 -B -m volumedraft delivery acceptance   # 题目三条验收 + 等价性，全过退出 0
+python3 -B -m unittest discover -s tests        # 28 个测试（含集中式等价矩阵与 CLI）
+```
+
 [产品规格](PROJECT_SPEC.md)列出边界、模块职责和公开工作流。示例会核对可观察结果。正式测试套件留待后续工作。

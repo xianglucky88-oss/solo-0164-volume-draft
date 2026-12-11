@@ -47,6 +47,14 @@
     {
       "workflow_id": "empty",
       "command": "python3 -B -m volumedraft empty"
+    },
+    {
+      "workflow_id": "delivery-acceptance",
+      "command": "python3 -B -m volumedraft delivery acceptance"
+    },
+    {
+      "workflow_id": "delivery-tests",
+      "command": "python3 -B -m unittest discover -s tests"
     }
   ]
 }
