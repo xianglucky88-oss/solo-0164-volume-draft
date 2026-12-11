@@ -83,5 +83,32 @@ def empty_case():
     assert empty.names == () and empty.value == 1 and verify(batch,empty)
     return {'value':empty.value,'failure':reject(lambda:prepare((),Policy(1)))}
 
+def training_case():
+    from .sample import Sample
+    from .step import Step
+    from .receipt import Receipt
+    from .training_round import TrainingRound
+    from .report import round_report
+    samples = (Sample('a','x'), Sample('b','x'), Sample('c','y'),
+               Sample('d','y'), Sample('e','z'))
+    steps = (Step(2,quotas=(Quota('y',1,1),)), Step(2,quotas=(Quota('x',1,1),)))
+    quotas = (Quota('x',2,2), Quota('y',1,1), Quota('z',1,1))
+    round_ = TrainingRound(samples,steps,quotas,priority=('e','a','b','c','d'),initial=(0,0))
+    material = {'a':((2,1),3), 'b':((1,2),5), 'c':((0,3),6), 'd':((3,0),4), 'e':((1,1),2)}
+    receipts = [Receipt(round_.version,name,tuple(row),target)
+                for name,(row,target) in material.items()]
+    # 分片交付且顺序打乱，结果不变
+    round_.deliver(receipts[::-1][:3])
+    round_.deliver(receipts[::-1][3:])
+    first = round_.confirm()
+    assert first.names == ('a','c')
+    assert first.gradient == (-6,-21) and first.parameters == (6,21)
+    assert first.remaining.seats == 2
+    second = round_.confirm()
+    assert second.names == ('e','b') and second.parameters == (-62,-90)
+    assert round_.status == 'complete'
+    return round_report(round_)
+
 CASES = dict(greedy=greedy_case,exact=exact_case,quota=quota_case,locks=locks_case,swap=swap_case,
-             certificate=certificate_case,profile=profile_case,marginal=marginal_case,bound=bound_case,empty=empty_case)
+             certificate=certificate_case,profile=profile_case,marginal=marginal_case,bound=bound_case,empty=empty_case,
+             training=training_case)

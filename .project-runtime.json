@@ -47,6 +47,10 @@
     {
       "workflow_id": "empty",
       "command": "python3 -B -m volumedraft empty"
+    },
+    {
+      "workflow_id": "training",
+      "command": "python3 -B -m volumedraft training"
     }
   ]
 }

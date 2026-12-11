@@ -232,6 +232,62 @@
         "volumedraft/upper.py"
       ],
       "responsibility": "用当前边际独立上界控制最优树搜索。"
+    },
+    {
+      "id": "flow",
+      "paths": [
+        "volumedraft/flow.py"
+      ],
+      "responsibility": "在带上下界的弧上判定循环流是否可行。"
+    },
+    {
+      "id": "material",
+      "paths": [
+        "volumedraft/material.py"
+      ],
+      "responsibility": "以精确分数保存训练资料并计算无截距线性头损失与梯度。"
+    },
+    {
+      "id": "receipt",
+      "paths": [
+        "volumedraft/receipt.py"
+      ],
+      "responsibility": "声明带计划版本与样本身份的分片回执。"
+    },
+    {
+      "id": "report",
+      "paths": [
+        "volumedraft/report.py"
+      ],
+      "responsibility": "把分步训练结果转成可观察的 JSON 形状。"
+    },
+    {
+      "id": "sample",
+      "paths": [
+        "volumedraft/sample.py"
+      ],
+      "responsibility": "声明训练样本的名称与所属站别。"
+    },
+    {
+      "id": "schedule",
+      "paths": [
+        "volumedraft/schedule.py"
+      ],
+      "responsibility": "在剩余步上按优先顺序求可完成的合法名单。"
+    },
+    {
+      "id": "step",
+      "paths": [
+        "volumedraft/step.py"
+      ],
+      "responsibility": "声明一步的名额、站内上下限、强制禁选与步长。"
+    },
+    {
+      "id": "training_round",
+      "paths": [
+        "volumedraft/training_round.py"
+      ],
+      "responsibility": "运行分步训练轮：换版、回执归档、确认与名额交付。"
     }
   ],
   "workflows": [
@@ -415,6 +471,27 @@
       "failure": "无候选要求一席拒绝",
       "verification": "核对空域合同和容量边界",
       "entry": "python3 -B -m volumedraft empty"
+    },
+    {
+      "id": "training",
+      "name": "分步训练名单与整体梯度",
+      "module_ids": [
+        "training_round",
+        "schedule",
+        "flow",
+        "material",
+        "receipt",
+        "step",
+        "sample"
+      ],
+      "steps": [
+        "分片回执归入当前计划版本",
+        "逐步确认名单并做一次下降"
+      ],
+      "success": "首步选 a、c，梯度 -6/-21，参数 6/21",
+      "failure": "资料未齐或同号异料拒绝确认",
+      "verification": "与完整资料离线重算的梯度、参数和名额精确对照",
+      "entry": "python3 -B -m volumedraft training"
     }
   ],
   "complexity": {
@@ -429,7 +506,12 @@
       "improve",
       "exhaustive",
       "verify",
-      "summary"
+      "summary",
+      "circulation",
+      "select",
+      "confirm",
+      "revise",
+      "deliver"
     ]
   }
 }
